@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxie d'Amour pour Joseph ❤️</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{background-color:#050108;color:#fff;font-family:'Segoe UI',Roboto,sans-serif;height:100vh;width:100vw;overflow:hidden;display:flex;justify-content:center;align-items:center;}
+        .galaxy-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;background:linear-gradient(135deg,#2d002b,#6b005b,#c70039,#ff5733);background-size:400% 400%;animation:warmGradient 12s ease infinite;transition:opacity 2s ease;}
+        @keyframes warmGradient{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+        .star,.heart-float{position:absolute;bottom:-50px;animation:floatUp linear infinite;}
+        @keyframes floatUp{0%{transform:translateY(0) scale(0.6) rotate(0deg);opacity:0;}30%{opacity:1;}100%{transform:translateY(-110vh) scale(1.6) rotate(360deg);opacity:0;}}
+        .container{position:relative;z-index:10;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:15px;text-align:center;background:rgba(10,0,8,0.35);backdrop-filter:blur(8px);}
+        .intro-box{max-width:520px;width:90%;padding:30px;background:rgba(0,0,0,0.65);border:2px solid rgba(255,183,3,0.8);border-radius:30px;box-shadow:0 0 50px rgba(255,107,107,0.6);animation:fadeInIntro 1.8s cubic-bezier(0.25,1,0.5,1);z-index:20;}
+        .intro-title{font-size:2rem;color:#ffb703;margin-bottom:20px;text-shadow:0 0 20px rgba(255,183,3,0.8);letter-spacing:1px;}
+        .intro-text{font-size:1.2rem;line-height:1.8;color:#fff0f3;margin-bottom:35px;text-shadow:0 0 10px rgba(255,107,107,0.7);}
+        @keyframes fadeInIntro{from{opacity:0;transform:scale(0.9) translateY(30px);}to{opacity:1;transform:scale(1) translateY(0);}}
+        .scroll-window{display:none;background:rgba(0,0,0,0.78);border-radius:25px;padding:20px;border:2px solid rgba(255,183,3,0.7);max-width:600px;width:94%;height:62vh;overflow:hidden;position:relative;box-shadow:0 0 40px rgba(247,37,133,0.6);margin-bottom:10px;animation:fadeInIntro 1s ease;transition:opacity 0.8s ease;z-index:20;}
+        .couple-photo{width:100%;max-height:180px;border-radius:15px;margin:18px 0;box-shadow:0 0 20px rgba(255,107,107,0.45);border:1px solid rgba(255,183,3,0.35);background:#120416;display:block;}
+        .scroll-content{position:absolute;width:88%;left:6%;top:0;font-size:1.1rem;line-height:1.95;color:#fff0f3;text-shadow:0 0 10px rgba(255,107,107,0.8);padding-bottom:60px;}
+        .quote-line{display:block;font-style:italic;color:#ffb703;margin:10px 0 6px;font-weight:bold;}
+        .nicknames-box{margin:16px 0;padding:14px;border-radius:18px;background:rgba(255,183,3,0.1);border:1px solid rgba(255,183,3,0.45);color:#ffe5ec;font-weight:bold;line-height:1.8;}
+        .text-controls{display:none;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:10px;z-index:25;}
+        .ctrl-btn{background:rgba(255,183,3,0.2);border:1px solid #ffb703;color:#ffb703;padding:8px 18px;font-size:1.1rem;font-weight:bold;border-radius:20px;cursor:pointer;transition:background 0.2s ease,transform 0.2s ease;line-height:1;}
+        .ctrl-btn:hover{background:rgba(255,183,3,0.35);transform:scale(1.06);}
+        
+        /* Bouton surprise positionné sous la musique (à 2:05) */
+        .surprise-btn-container{display:none;position:absolute;bottom:8vh;left:50%;transform:translateX(-50%);z-index:45;animation:fadeInIntro 0.8s ease forwards;}
+        .surprise-btn{background:linear-gradient(45deg,#00bfff,#ff007f);border:2px solid #fff;color:#fff;padding:16px 30px;font-size:1.2rem;font-weight:bold;border-radius:40px;cursor:pointer;box-shadow:0 0 30px rgba(0,191,255,0.9),0 0 60px rgba(255,0,127,0.8);animation:pulseSurprise 1.5s infinite;}
+        @keyframes pulseSurprise{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+        
+        /* Effet d'explosion en particules */
+        .exploding{animation:explodeParticle 0.7s ease-out forwards!important;}
+        @keyframes explodeParticle{0%{transform:scale(1);opacity:1;filter:blur(0px);}50%{transform:scale(2.5) rotate(20deg);opacity:0.6;filter:blur(3px);}100%{transform:scale(5) rotate(50deg);opacity:0;filter:blur(10px);}}
+        
+        .particle-heart-container{display:none;position:absolute;top:0;left:0;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;padding-top:2vh;z-index:30;animation:fadeInIntro 1s ease forwards;}
+        canvas{display:block;width:100%;height:52vh;}
+        .final-message{font-size:1.6rem;font-weight:bold;color:#fff;text-shadow:0 0 20px #00a2ff,0 0 40px #0066ff;letter-spacing:1.5px;margin-top:10px;margin-bottom:15px;animation:pulseText 1.5s ease-in-out infinite alternate;z-index:35;}
+        @keyframes pulseText{0%{transform:scale(1);text-shadow:0 0 20px #00a2ff;}100%{transform:scale(1.06);text-shadow:0 0 40px #0066ff,0 0 20px #fff;}}
+        .btn{background:linear-gradient(45deg,#ff007f,#ffb703);border:none;color:#fff;padding:16px 35px;font-size:1.2rem;font-weight:bold;border-radius:40px;cursor:pointer;box-shadow:0 0 25px rgba(255,183,3,0.8);animation:pulseBtn 2s infinite;}
+        @keyframes pulseBtn{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+        .audio-wrapper{width:85%;max-width:320px;z-index:40;margin-top:5px;}
+        audio{width:100%;border-radius:20px;}
+        .music-title{font-size:0.85rem;color:#ffb703;margin-top:5px;text-shadow:0 0 5px rgba(0,0,0,0.8);}
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div class="galaxy-bg" id="galaxy"></div>
+    <div class="container">
+        <div class="intro-box" id="introBox">
+            <div class="intro-title">🌌 Pour Joseph, mon univers... ✨</div>
+            <div class="intro-text">Il y a des âmes qui se croisent et des univers qui s'embrasent. J'ai façonné cet espace rien que pour toi... Laisse la musique guider tes pas et entre dans notre galaxie secrète... 💖</div>
+            <button class="btn" onclick="startExperience()">Entrer dans notre Univers 🥰</button>
+        </div>
+        <div class="text-controls" id="textControls">
+            <button class="ctrl-btn" onclick="rewindText()" aria-label="Reculer">⏪</button>
+            <button class="ctrl-btn" id="togglePlayBtn" onclick="togglePlayPause()" aria-label="Pause ou lecture">⏸️</button>
+            <button class="ctrl-btn" onclick="forwardText()" aria-label="Avancer">⏩</button>
+        </div>
+        <div class="scroll-window" id="scrollWindow">
+            <div class="scroll-content" id="textContent"></div>
+        </div>
+
+        <div class="particle-heart-container" id="particleContainer">
+            <canvas id="heartCanvas"></canvas>
+            <div class="final-message">Je t'aime Joseph mon amour</div>
+        </div>
+
+        <div class="audio-wrapper" id="audioContainer" style="display:none;">
+            <audio id="localAudio" controls>
+                <source src="Le diable au coeur(256k)(1)(1).mp3" type="audio/mpeg">
+                Votre navigateur ne supporte pas l'audio.
+            </audio>
+            <div class="music-title">🎵 Le diable au coeur(256k)(1)(1).mp3</div>
+        </div>
+
+        <!-- Bouton surprise affiché à 2:05 sous la musique -->
+        <div class="surprise-btn-container" id="surpriseContainer">
+            <button class="surprise-btn" id="surpriseBtn" onclick="revealSurprise()">🎁 Une surprise pour toi ❤️</button>
+        </div>
+    </div>
+    <script>
+        const galaxy = document.getElementById('galaxy');
+        const symbols = ['💖', '✨', '❤️', '⭐', '💫', '🌸', '🔥', '🧡'];
+        for (let i = 0; i < 50; i++) {
+            let el = document.createElement('div');
+            el.className = Math.random() > 0.4 ? 'heart-float' : 'star';
+            el.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 4 + 3) + 's';
+            el.style.animationDelay = (Math.random() * 5) + 's';
+            el.style.fontSize = (Math.random() * 22 + 14) + 'px';
+            galaxy.appendChild(el);
+        }
+        let scene, camera, renderer, particles, geometry;
+        const particleCount = 3500;
+        let clock = new THREE.Clock();
+        let scrollAnimation = null;
+        let isTextFinished = false;
+        let isSurpriseShown = false;
+        let isHeartShown = false;
+        const textDuration = 125000; // Texte réglé pour défiler jusqu'à 2:05 (125 secondes)
+
+        const svgCoupleRomantique = `
+            <svg class="couple-photo" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Couple romantique">
+                <defs>
+                    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#3b0738"/>
+                        <stop offset="50%" stop-color="#9d174d"/>
+                        <stop offset="100%" stop-color="#f59e0b"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="180" fill="url(#g1)"/>
+                <circle cx="110" cy="45" r="2.5" fill="#fff" opacity="0.8"/>
+                <circle cx="490" cy="38" r="3" fill="#fde68a" opacity="0.9"/>
+                <circle cx="530" cy="120" r="2" fill="#fff" opacity="0.7"/>
+                <path d="M300 132 C270 105, 242 82, 265 56 C280 40, 296 52, 300 66 C304 52, 320 40, 335 56 C358 82, 330 105, 300 132 Z" fill="#ff4d8d" opacity="0.95"/>
+                <text x="300" y="160" text-anchor="middle" fill="#fff0f3" font-size="16" font-weight="bold" font-family="Segoe UI, sans-serif">Couple romantique • Notre histoire</text>
+            </svg>
+        `;
+
+        const svgAmourIntense = `
+            <svg class="couple-photo" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Amour intense">
+                <defs>
+                    <linearGradient id="g2" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#1e051c"/>
+                        <stop offset="55%" stop-color="#be123c"/>
+                        <stop offset="100%" stop-color="#fb7185"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="180" fill="url(#g2)"/>
+                <circle cx="240" cy="90" r="52" fill="#ff007f" opacity="0.22"/>
+                <circle cx="360" cy="90" r="52" fill="#ffb703" opacity="0.2"/>
+                <path d="M265 95 Q300 55 335 95 Q300 135 265 95 Z" fill="#ffe4e6" opacity="0.9"/>
+                <text x="300" y="160" text-anchor="middle" fill="#fff0f3" font-size="16" font-weight="bold" font-family="Segoe UI, sans-serif">Amour intense • Flamme partagée</text>
+            </svg>
+        `;
+
+        const svgEtoilesEnsemble = `
+            <svg class="couple-photo" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Homme et femme regardant les étoiles ensemble">
+                <defs>
+                    <linearGradient id="g3" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#06081a"/>
+                        <stop offset="65%" stop-color="#2e1065"/>
+                        <stop offset="100%" stop-color="#701a75"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="180" fill="url(#g3)"/>
+                <circle cx="90" cy="35" r="2.5" fill="#fef08a"/>
+                <circle cx="175" cy="65" r="2" fill="#ffffff"/>
+                <circle cx="260" cy="30" r="3" fill="#fde047"/>
+                <circle cx="355" cy="52" r="2.2" fill="#ffffff"/>
+                <circle cx="445" cy="36" r="2.8" fill="#fef08a"/>
+                <circle cx="520" cy="70" r="2" fill="#ffffff"/>
+                <circle cx="282" cy="98" r="11" fill="#fbcfe8"/>
+                <path d="M268 136 Q282 110 296 136 Z" fill="#f472b6"/>
+                <circle cx="318" cy="96" r="12" fill="#bae6fd"/>
+                <path d="M302 136 Q318 108 334 136 Z" fill="#38bdf8"/>
+                <text x="300" y="163" text-anchor="middle" fill="#fff0f3" font-size="15" font-weight="bold" font-family="Segoe UI, sans-serif">Sous les étoiles • Juste toi et moi</text>
+            </svg>
+        `;
+        const svgComplicite = `
+            <svg class="couple-photo" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Complicité amoureuse">
+                <defs>
+                    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#4c0519"/>
+                        <stop offset="50%" stop-color="#9d174d"/>
+                        <stop offset="100%" stop-color="#d97706"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="180" fill="url(#g4)"/>
+                <circle cx="300" cy="82" r="38" fill="none" stroke="#ffb703" stroke-width="2" opacity="0.75"/>
+                <circle cx="300" cy="82" r="24" fill="none" stroke="#ff85a1" stroke-width="2" opacity="0.85"/>
+                <text x="300" y="155" text-anchor="middle" fill="#fff0f3" font-size="16" font-weight="bold" font-family="Segoe UI, sans-serif">Complicité amoureuse • Cœur contre cœur</text>
+            </svg>
+        `;
+
+        const svgAmourEternel = `
+            <svg class="couple-photo" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Amour éternel">
+                <defs>
+                    <linearGradient id="g5" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#311042"/>
+                        <stop offset="50%" stop-color="#db2777"/>
+                        <stop offset="100%" stop-color="#fbbf24"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="180" fill="url(#g5)"/>
+                <polygon points="300,45 312,72 342,75 319,95 326,124 300,108 274,124 281,95 258,75 288,72" fill="#fde047" opacity="0.9"/>
+                <text x="300" y="158" text-anchor="middle" fill="#fff0f3" font-size="16" font-weight="bold" font-family="Segoe UI, sans-serif">Amour éternel • Dans tes bras</text>
+            </svg>
+        `;
+
+        function updateToggleButtonLabel(isPaused) {
+            const btn = document.getElementById('togglePlayBtn');
+            if (btn) {
+                btn.innerHTML = isPaused ? '▶️' : '⏸️';
+            }
+        }
+
+        function togglePlayPause() {
+            const audio = document.getElementById('localAudio');
+            if (!audio) return;
+
+            if (audio.paused) {
+                audio.play().catch(function(error) {
+                    console.log("Lecture manuelle requise :", error);
+                });
+                if (scrollAnimation && !isTextFinished) {
+                    scrollAnimation.play();
+                }
+                updateToggleButtonLabel(false);
+            } else {
+                audio.pause();
+                if (scrollAnimation && !isTextFinished) {
+                    scrollAnimation.pause();
+                }
+                updateToggleButtonLabel(true);
+            }
+        }
+
+        function showHeartScreen() {
+            const surpriseContainer = document.getElementById('surpriseContainer');
+            const scrollWindow = document.getElementById('scrollWindow');
+            const textControls = document.getElementById('textControls');
+            const audioContainer = document.getElementById('audioContainer');
+            const particleContainer = document.getElementById('particleContainer');
+
+            surpriseContainer.style.display = 'none';
+            scrollWindow.style.display = 'none';
+            textControls.style.display = 'none';
+            audioContainer.style.display = 'none'; // Masque la barre audio tout en laissant la musique jouer
+            particleContainer.style.display = 'flex';
+            isHeartShown = true;
+            initParticleHeart();
+        }
+
+        function initParticleHeart() {
+            galaxy.style.background = "#000000";
+            galaxy.style.animation = "none";
+            const canvas = document.getElementById('heartCanvas');
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(60, window.innerWidth / (window.innerHeight * 0.52), 0.1, 1000);
+            camera.position.z = 18;
+            renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight * 0.52);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            for (let i = 0; i < particleCount; i++) {
+                const t = Math.random() * Math.PI * 2;
+                const x = 16 * Math.sin(t) * Math.sin(t) * Math.sin(t);
+                const y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+                const z = (Math.random() - 0.5) * 6;
+                positions[i * 3] = x * 0.4;
+                positions[i * 3 + 1] = y * 0.4;
+                positions[i * 3 + 2] = z;
+            }
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            const material = new THREE.PointsMaterial({ color: 0x00bfff, size: 0.22, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending });
+            particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+            animateHeart();
+        }
+
+        function animateHeart() {
+            requestAnimationFrame(animateHeart);
+            const elapsedTime = clock.getElapsedTime();
+            particles.rotation.y = elapsedTime * 0.5;
+            const pulse = 1 + Math.sin(elapsedTime * 6) * 0.08;
+            particles.scale.set(pulse, pulse, pulse);
+            renderer.render(scene, camera);
+        }
+
+        function revealSurprise() {
+            const btn = document.getElementById('surpriseBtn');
+            btn.classList.add('exploding');
+            setTimeout(function() {
+                showHeartScreen();
+            }, 600);
+        }
+
+        function forwardText() {
+            const audio = document.getElementById('localAudio');
+            audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+        }
+
+        function rewindText() {
+            const audio = document.getElementById('localAudio');
+            audio.currentTime = Math.max(0, audio.currentTime - 5);
+        }
+
+        function setupScrollAnimation() {
+            const scrollWindow = document.getElementById('scrollWindow');
+            const textContent = document.getElementById('textContent');
+            const windowHeight = scrollWindow.clientHeight || 400;
+            const contentHeight = textContent.scrollHeight || 2000;
+            const startY = windowHeight * 0.85;
+            const endY = -(contentHeight + 40);
+
+            if (scrollAnimation) {
+                scrollAnimation.cancel();
+            }
+
+            scrollAnimation = textContent.animate([
+                { transform: `translateY(${startY}px)` },
+                { transform: `translateY(${endY}px)` }
+            ], {
+                duration: textDuration,
+                easing: 'linear',
+                fill: 'forwards'
+            });
+        }
+
+        function startExperience() {
+            const introBox = document.getElementById('introBox');
+            const scrollWindow = document.getElementById('scrollWindow');
+            const textContent = document.getElementById('textContent');
+            const textControls = document.getElementById('textControls');
+            const audioContainer = document.getElementById('audioContainer');
+            const audio = document.getElementById('localAudio');
+
+            introBox.style.display = 'none';
+            scrollWindow.style.display = 'block';
+            textControls.style.display = 'flex';
+            audioContainer.style.display = 'block';
+            updateToggleButtonLabel(false);
+
+            textContent.innerHTML = `
+                ✨ <b>Mon cher Joseph...</b><br><br>
+                Je me souviens encore de ce jour, ce jour où je t'ai vu pour la première fois dans cette institution... Souvent, j'ai envie de remonter le temps pour pouvoir te rencontrer une autre fois, <i>mi amor</i> ❤️.<br><br>
+                J'avoue qu'au début, je n'étais pas sûre de ce que je ressentais ; j'avais peur que ce ne soit qu'un sentiment éphémère. Mais aujourd'hui, même en étant sûre de ce que je ressens pour toi, parfois ça me fait peur... Oui, parfois j'ai peur de me réveiller puis de voir que tout ça n'était qu'une illusion. En quelques mots : je t'aime fort, et oui, j'ai peur de te perdre...<br><br>
+                Si seulement je pouvais, j'aimerais revivre notre première rencontre encore une fois, car même si je ne pouvais que te regarder de loin, je pensais et j'imaginais déjà des choses, mon amour 😩🙈.<br><br>
+                Aujourd'hui, je t'aime encore plus qu'avant. Peut-être que ce mot-là, tu l'as toujours entendu ; je sais que de nos jours on peut dire un simple « je t'aime » pour rien à quelqu'un. Je veux que tu saches que je ne te le dis pas tout simplement : je le pense aussi, et c'est une vérité — une vérité que je voulais à tout prix te cacher par peur que tu penses qu'il s'agit d'une faiblesse...<br><br>
+                Je ne peux rien te promettre ou te donner à part un amour sincère, mon cœur en entier, ma loyauté et tout mon respect.<br><br>
+                Peut-être que tu n'arrives pas à me croire, mais je saurai te le prouver chaque jour — pas deux jours, pas seulement aujourd'hui, mais tous les jours. Tu m'as fait comprendre ce que ça fait réellement d'aimer quelqu'un.<br><br>
+                Mon amour, je t'aime. Les mots ne suffisent pas pour te prouver ma flamme, mais durant le reste de mes jours, je souhaite te le prouver si tu me le permets. Je ne trouve plus les mots, mon cœur...<br><br>
+                J'avoue, tu as gagné : tu m'as pris mon cœur et, à mes yeux, tu es le seul, l'unique. Cher Monsieur Joseph 🥰, je suis éperdument amoureuse de toi, je t'aime, je t'aime, mon pote.<br><br>
+                Tu es le premier à qui je pense au réveil et le dernier à qui je pense avant de m'endormir. Je veux que tu saches que je ne t'aime pas seulement de tout mon cœur, mais aussi de tout mon être. On me dit souvent de ne jamais montrer trop d'amour à quelqu'un, mais moi je l'ai fait hier, je le fais aujourd'hui et je continuerai de te montrer tout mon amour. Depuis le premier jour jusqu'à aujourd'hui, je n'ai jamais — non, jamais — cessé de t'aimer.<br>
+                <div class="nicknames-box">
+                    I love you, my Demon 😈❤️<br>
+                    I love you, my baby love 🥰<br>
+                    I love you, Daddy 🔥<br>
+                    I love you, sweetheart 💖<br>
+                    I love you, I love you too ✨
+                </div>
+                Je suis une amoureuse passionnée de l'amour, et avec toi, mon cœur a trouvé sa plus belle vérité. Je suis folle amoureuse de toi, sans retenue, sans détour, entièrement tournée vers tout ce que nous pouvons construire ensemble.<br>
+                ${svgCoupleRomantique}
+                <span class="quote-line">« Quand le cœur aime, la raison perd parfois le contrôle. » 🎶</span>
+                Avec toi, Joseph, je n'essaie même plus de résister à ce que je ressens. Je suis folle amoureuse de toi, et mon cœur te choisit à chaque battement, même quand tout le reste s'efface.<br>
+                ${svgAmourIntense}
+                <span class="quote-line">« L'amour peut devenir notre plus belle faiblesse. » 🌹</span>
+                Tu es ma plus douce faiblesse, Joseph. Parce que j'aime intensément, parce que j'ai l'amour à fleur de peau, je me livre à toi avec tout ce que je suis, sans peur et sans réserve.<br><br>
+                <span class="quote-line">« Certains amours ne se vivent pas, ils nous consument. » 🕯️</span>
+                Notre lien brûle d'une flamme profonde et sincère. Ce n'est pas un amour tiède ou ordinaire : c'est une passion qui m'habite, qui m'élève et qui me fait désirer le vrai amour, celui qui dure, celui qui apaise et qui fait vibrer.<br>
+                ${svgEtoilesEnsemble}
+                <span class="quote-line">« Le cœur a ses raisons que même la raison ne peut comprendre. » ❤️</span>
+                Personne n'a besoin de comprendre pourquoi mon cœur s'est attaché au tien avec autant de force. Moi, je sais simplement que je suis folle amoureuse de toi et que je veux vivre le vrai amour à tes côtés.<br><br>
+                <span class="quote-line">« J'ai attrapé le diable au cœur. » 🩸</span>
+                Mon cœur bat fort pour toi, Joseph, avec cette intensité qui m'appartient et qui ne bat que pour notre histoire.<br>
+                ${svgComplicite}
+                💖 <b>Dans tes bras, juste lui et moi...</b><br><br>
+                Ce que je souhaite par-dessus tout, c'est vivre le vrai amour avec toi, blottie dans tes bras, loin du bruit du monde... juste toi et moi, main dans la main, cœur contre cœur.<br>
+                ${svgAmourEternel}
+                🥰💖 <b>Pour toujours, Joseph...</b><br><br>
+                Je suis folle amoureuse de toi, passionnée par notre amour, et prête à tout pour vivre ce vrai amour dans tes bras, juste toi et moi.<br><br>
+                <b>Je t'aime infiniment, Joseph mon amour !</b> 🔥✨💖
+            `;
+            requestAnimationFrame(function() {
+                setupScrollAnimation();
+                audio.play().catch(function(error) {
+                    console.log("Lecture manuelle requise :", error);
+                    updateToggleButtonLabel(true);
+                });
+            });
+
+            audio.onpause = function() {
+                if (scrollAnimation && !isTextFinished) scrollAnimation.pause();
+                updateToggleButtonLabel(true);
+            };
+
+            audio.onplay = function() {
+                if (scrollAnimation && !isTextFinished) scrollAnimation.play();
+                updateToggleButtonLabel(false);
+            };
+
+            audio.ontimeupdate = function() {
+                if (!scrollAnimation) {
+                    setupScrollAnimation();
+                }
+
+                if (scrollAnimation && !isTextFinished) {
+                    let progress = Math.min(1, (audio.currentTime * 1000) / textDuration);
+                    scrollAnimation.currentTime = progress * textDuration;
+                }
+
+                // Le texte termine son défilement complet à 2:05 (125 secondes)
+                if (audio.currentTime >= 125 && !isTextFinished) {
+                    isTextFinished = true;
+                    if (scrollAnimation) {
+                        scrollAnimation.currentTime = textDuration;
+                        scrollAnimation.pause();
+                    }
+                }
+
+                // Le bouton surprise s'affiche à 2:05 (125 secondes) sous la musique
+                if (audio.currentTime >= 125 && !isSurpriseShown && !isHeartShown) {
+                    isSurpriseShown = true;
+                    document.getElementById('surpriseContainer').style.display = 'block';
+                }
+
+                // Déclenchement automatique du cœur à 2:10 (130 secondes) si Joseph n'a pas cliqué
+                if (audio.currentTime >= 130 && !isHeartShown) {
+                    showHeartScreen();
+                }
+            };
+        }
+    </script>
+</body>
+</html>
